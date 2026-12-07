@@ -1,0 +1,8 @@
+# Python Version: 3.11.12
+
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+jupyter
