@@ -1,67 +1,96 @@
 # Machine Learning Project
 
-Welcome to this Machine Learning repository!
+Small, runnable decision-tree examples for learning basic supervised machine learning with student performance data.
 
-This repository is designed for anyone who wants to learn Machine Learning from scratch and build projects step by step, from basic concepts to end-to-end ML applications.
+> **Learning examples only.** The included datasets are small demonstrations, not validated evidence for real decisions. Dataset sources and redistribution terms are not documented in this repository.
 
-## Learning & Building
+## Features
 
-- Learn Machine Learning fundamentals.
-- Understand data collection and preprocessing.
-- Explore data analysis and visualization.
-- Learn feature engineering and model training.
-- Evaluate and improve ML models.
-- Build practical, end-to-end Machine Learning projects.
+- Train a pass/fail decision tree using study hours, attendance, homework, and midterm scores.
+- Evaluate the first example on a stratified holdout set and compare it with a simple threshold baseline.
+- Train and visualize a second decision tree using a small student-results dataset.
+- Keep additional student-results and customer-churn CSVs available for future exercises.
 
-## Getting Started
+## Technology
 
-### 1. Clone Repository
+- Python 3.11.12
+- pandas 2.2.3
+- scikit-learn 1.9.1
+- Matplotlib 3.11.2
 
-```bash
-cd YOUR_PROJECT_FOLDER
-git clone https://github.com/hitgalani/ML-Project.gitL
-```
-
-### 2. Create Virtual Environment (Python 3.11.12)
-
-```powershell
-py -3.11 -m venv .venv
-```
-
-### 3. Activate Virtual Environment
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-### 4. Check Python Version
-
-```powershell
-python --version
-```
-
-Expected version:
+## Repository structure
 
 ```text
-Python 3.11.12
+ML-Project/
+├── 00-College/
+│   ├── data/
+│   │   ├── Pass-Fail Data.csv
+│   │   ├── customer_churn.csv
+│   │   ├── demo.csv
+│   │   └── students_result.csv
+│   ├── reports/                 # generated decision-tree image
+│   ├── main.py                  # pass/fail model and evaluation
+│   └── main2.py                 # student-results model and visualization
+├── tests/                       # script smoke tests
+├── .github/workflows/tests.yml  # automated checks
+├── requirements.txt
+├── LICENSE
+└── README.md
 ```
 
-### 5. Upgrade pip
+`main.py` uses `Pass-Fail Data.csv`; `main2.py` uses the smaller `demo.csv`. The `customer_churn.csv` and `students_result.csv` files are currently data assets only and are not loaded by either script.
+
+## Installation
+
+Use Python 3.11.12. From PowerShell:
 
 ```powershell
+git clone https://github.com/hitgalani/ML-Project.git
+cd ML-Project
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-### 6. Install Required Libraries
+On macOS or Linux, create and activate the environment with:
 
-```powershell
-pip install -r requirements.txt
+```shell
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-## Contributions
+## Usage
 
-Everyone is welcome to explore, learn, and contribute!
+Run either example from the repository root; the scripts also resolve data and report paths relative to their own files:
 
-Feel free to suggest improvements, report issues, share ideas, and submit pull requests.
+```shell
+python 00-College/main.py
+python 00-College/main2.py
+```
 
-**Learn from scratch. Build step by step. Grow together.**
+The first script prints tree rules, holdout accuracy, a prediction for a sample student, and a separately labeled threshold baseline. The second prints its tree rules and sample prediction, displays the tree when a GUI backend is available, and saves `00-College/reports/student_decision_tree.png`.
+
+## Results and screenshot
+
+The first script reports **100% accuracy on its deterministic 20% holdout** for the included 100-row dataset. This small educational dataset is not representative, so the score should not be generalized. The sample student in `main2.py` has 4 study hours and 80% attendance; the included example predicts **Pass**. Neither output should be treated as an assessment of an actual student.
+
+![Decision tree trained on the demo student-results data](00-College/reports/student_decision_tree.png)
+
+Run the automated smoke tests with:
+
+```shell
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions runs the tests on Python 3.11.12.
+
+## Author and license
+
+Maintained by [Hit Galani](https://github.com/hitgalani).
+
+The project code is licensed under the MIT License. Dataset contents are not covered by that license; confirm each dataset's source and terms before redistribution.
+
+Contributions and learning-focused improvements are welcome.
