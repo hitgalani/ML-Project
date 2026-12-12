@@ -1,12 +1,15 @@
 # Python
 __pycache__/
 *.py[cod]
-*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Virtual Environment
 .venv/
 venv/
 env/
+ENV/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -17,8 +20,9 @@ env/
 # System
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Environment Variables
 .env
-
-01-problem-college/
+.env.*
+!.env.example
