@@ -13,7 +13,7 @@ Small, runnable decision-tree examples for learning basic supervised machine lea
 
 ## Technology
 
-- Python 3.11.12
+- Python 3.11+
 - pandas 2.2.3
 - scikit-learn 1.9.1
 - Matplotlib 3.11.2
@@ -42,7 +42,7 @@ ML-Project/
 
 ## Installation
 
-Use Python 3.11.12. From PowerShell:
+Use Python 3.11 or newer. From PowerShell:
 
 ```powershell
 git clone https://github.com/hitgalani/ML-Project.git
